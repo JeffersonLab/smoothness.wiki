@@ -1,3 +1,8 @@
+------
+- [Oracle Container]()
+- [Wildfly Container]()
+------
+
 ## Oracle Container
 
 See: [Oracle XE Container Docs](https://container-registry.oracle.com/ords/f?p=113:4:17144232621584:::4:P4_REPOSITORY,AI_REPOSITORY,AI_REPOSITORY_NAME,P4_REPOSITORY_NAME,P4_EULA_ID,P4_BUSINESS_AREA_ID:803,803,Oracle%20Database%20Express%20Edition,Oracle%20Database%20Express%20Edition,1,0&cs=3SnuPyySjgrXWWn9QQzgGbQ2taC3atYnAcVOxDUiyXI4cauNrBmJaGruBM3_x-mddIZjA0H5kU3_9wsqUwksG5Q)
@@ -21,3 +26,7 @@ sqlplus / as sysdba
 ```
 
 **Note**: The "IF NOT EXISTS" clause doesn't work in Oracle, so if you need to re-run a script that has already been run at startup/setup try to ignore the already exists errors.
+
+## Wildfly Container
+
+We need to add both configuration and a deployment artifact to the Wildfly container.  We can either (1) build a new container based off of a published wildfly container with copies of our config and deployment artifact already included or (2) mount configuration and deployment artifact at runtime (bind volume).   Building your own container means any changes require re-building the container, whereas mounting configuration directories / files is more dynamic.  For development, having to rebuild the entire container each time is a no-go so it seems volume bind mount is the way to go.   However, Windows bind mounts of Wildfly configuration and artifacts doesn't work, likely due to the hacky way Windows Subsystem for Linux (WSL) version 2 filesystem and Linux filesystem inside container communicate - the timestamps reported are often off by a tiny bit (milliseconds?), but enough to fool the Wildfly deployment scanner into deploying the artifact non-stop in an endless loop.  This phenomenon is hinted at all over the place, including in Docker Desktop for Windows issue tracker and [Wildfly Container issue tracker](https://github.com/jboss-dockerfiles/wildfly/issues/144).
