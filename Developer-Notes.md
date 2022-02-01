@@ -7,8 +7,11 @@ The Oracle XE Docker Container has a few important considerations:
 - It takes over 5 minutes to run the first time (on 2022 high-end hardware)
 - To avoid the "db setup" time cost each time you run, it isn't practical to run the container fresh each time like most containers, and instead you must cache the build database files on a mount (this makes things more complicated).
 
-Access SQL CLI
+1. Connect to container:
 ```
 docker exec -it --user oracle oracle bash
+```
+2. Access SQL CLI
+```
 sqlplus / as sysdba
 ```
