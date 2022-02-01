@@ -4,8 +4,8 @@ See: [Oracle XE Container Docs](https://container-registry.oracle.com/ords/f?p=1
 
 The Oracle XE Docker Container has a few important considerations:
 - It's over 3GB download
-- It takes over 5 minutes to run the first time (on 2022 high-end hardware)
-- To avoid the "db setup" time cost each time you run, it isn't practical to run the container fresh each time like most containers, and instead you must cache the build database files on a mount (this makes things more complicated).
+- It takes over 5 minutes to run "db setup" the first time (on 2022 high-end hardware)
+- To avoid the "db setup" time cost each time you run, it isn't practical to run the container fresh each time like most containers, and instead you must cache the built database files on a mount (this makes things more complicated).
 
 1. Connect to container:
 ```
