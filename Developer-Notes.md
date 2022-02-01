@@ -15,3 +15,9 @@ docker exec -it --user oracle oracle bash
 ```
 sqlplus / as sysdba
 ```
+3. Execute script
+```
+@/docker-entrypoint-initdb.d/setup/01_users.sql
+```
+
+**Note**: The "IF NOT EXISTS" clause doesn't work in Oracle, so if you need to re-run a script that has already been run at startup/setup try to ignore the already exists errors.
