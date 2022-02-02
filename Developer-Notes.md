@@ -7,12 +7,12 @@ Docker Notes
 
 ## Oracle Container
 
-See: [Oracle XE Container Docs](https://container-registry.oracle.com/) - annoyingly the specific XE docs don't appear to be bookmarkable!
+See: [Oracle XE Container Docs](https://hub.docker.com/r/gvenzl/oracle-xe)
 
 The Oracle XE Docker Container has a few important considerations:
-- It's over 3GB download
-- It takes over 5 minutes to run "db setup" the first time (on 2022 high-end hardware)
-- To avoid the "db setup" time cost each time you run, it isn't practical to run the container fresh each time like most containers, and instead you must cache the built database files on a mount (this makes things more complicated).
+- It's over 1.5GB download
+- It may take a minute to run "db setup" the first time
+- To avoid the "db setup" time cost each time you run, it may not be practical to run the container fresh each time like most containers, and instead you may want to cache the built database files on a mount (this makes things more complicated though).
 
 1. Connect to container:
 ```
@@ -24,12 +24,14 @@ sqlplus / as sysdba
 ```
 3. Execute script
 ```
-@/docker-entrypoint-initdb.d/setup/01_users.sql
+@/container-entrypoint-initdb.d/01_users.sql
 ```
 
 **Note**: On Linux the "db setup" step results in the directory oradata at the volume mount point being created with root permission, then later the container will attempt to write to that directory as a different user (and fail).   This isn't an issue on Windows.   The workaround for now is to create the ordata directory in advance with `sudo chmod 777 oradata` permissions.  The owner must also be "oracle:oinstall", which corresponds to uid/gid 54321:54321: `chown -R 54321:54321 oradata`.  The errors that you get if you don't do this are not intuitive.  This appears to be a hotly debated topic in Docker, with some complex workarounds like custom entrypoint scripts / base containers that accept UID arguments to run the container with same UID as host user.
 
 **Note**: The "IF NOT EXISTS" clause doesn't work in Oracle, so if you need to re-run a script that has already been run at startup/setup try to ignore the already exists errors.
+
+**Note**: Oracle has several official images, but they require login to access from DockerHub, or are older versions with painful management on oracle private repo:  https://container-registry.oracle.com/
 
 ## Wildfly Container
 
