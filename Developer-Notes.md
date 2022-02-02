@@ -43,6 +43,18 @@ Building your own container means any changes require re-building the container,
 
 However, Windows bind mounts into Linux Container of Wildfly configuration and artifacts doesn't work, likely due to the hacky way Windows Subsystem for Linux (WSL) version 2 filesystem and Linux filesystem inside container communicate - the timestamps reported are often off by a tiny bit (milliseconds?), but enough to fool the Wildfly deployment scanner into deploying the artifact non-stop in an endless loop.  This phenomenon is hinted at in the [Microsoft WSL 2 Issue tracker](https://github.com/microsoft/WSL/issues/4114),  in the [Docker Desktop for Windows issue tracker](https://github.com/docker/for-win/issues?q=is%3Aissue+is%3Aopen+wsl+2+time+date), and [Wildfly Container issue tracker](https://github.com/jboss-dockerfiles/wildfly/issues/144).  It's not exactly a bug in that there are literally two separate "computers" running and their notion of time isn't absolutely exactly synced perfectly (and even the tiniest bit off confuses the heck out of the deployment scanner - container time may always differ by 1 millisecond in the future, which causes re-deployment loop).  The solution so far is literally to just use Linux.  Even on Windows - use Linux.  This means run Docker Desktop from within WSL 2, which thankfully some IDE's running in Windows support doing (Visual Studio Code and IntelliJ for example).
 
+### standalone.xml File
+
+It would be nice to simply volume mount just the standalone.xml file itself.  Docker allows single file mounts.  However, Wildfly occasionally will overwrite the standalone.xml with standalone.xml.tmp at runtime.   This results in:
+
+```
+java.nio.file.FileSystemException: /opt/jboss/wildfly/standalone/configuration/standalone.xml: Device or resource busy
+```
+
+The workaround is to mount the parent configurations directory.  Not great because it means you now must provide ALL the configuration files.
+
+See: [Wildfly Docker standalone.xml mount](https://github.com/jboss-dockerfiles/wildfly/issues/70)
+
 ### Gradle War File Updating
 
 Our Gradle build creates the war file in the build/libs directory.  We could simply mount build/libs as the bind volume, but this is problematic if you run Gradle "clean" target, as it will delete the build directory entirely.  This confuses the heck out of docker (when you delete the root of the volume mount).  To avoid this, we use a war.doLast directive to copy the war to a directory that isn't deleted on clean.
