@@ -45,7 +45,7 @@ However, Windows bind mounts into Linux Container of Wildfly configuration and a
 
 ### standalone.xml File
 
-It would be nice to simply volume mount just the standalone.xml file itself.  Docker allows single file mounts.  However, Wildfly occasionally will overwrite the standalone.xml with standalone.xml.tmp at runtime.   This results in:
+It would be nice to simply volume mount just the standalone.xml file itself.  Docker allows single file mounts.  However, Wildfly occasionally will overwrite the standalone.xml with standalone.xml.tmp at runtime.  This is bad because deleting (moving and replacing) the root of a Docker volume mount causes Docker to get angry.   This results in:
 
 ```
 java.nio.file.FileSystemException: /opt/jboss/wildfly/standalone/configuration/standalone.xml: Device or resource busy
