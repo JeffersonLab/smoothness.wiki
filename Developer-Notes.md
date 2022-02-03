@@ -58,3 +58,10 @@ See: [Wildfly Docker standalone.xml mount](https://github.com/jboss-dockerfiles/
 ### Gradle War File Updating
 
 Our Gradle build creates the war file in the build/libs directory.  We could simply mount build/libs as the bind volume, but this is problematic if you run Gradle "clean" target, as it will delete the build directory entirely.  This confuses the heck out of docker (when you delete the root of the volume mount).  To avoid this, we use a war.doLast directive to copy the war to a directory that isn't deleted on clean.
+
+### Restarting Wildfly Container in Compose
+Often you need to restart Wildfly without restarting the other containers (oracle database, keycloak).  The "docker compose down <service>" doesn't work as you'd expect (it removes ALL containers).  Use the following instead to restart wildfly container only:
+```
+docker-compose rm -svf wildfly && docker-compose up -d wildfly
+```
+
