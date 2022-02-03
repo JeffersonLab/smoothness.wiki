@@ -65,3 +65,4 @@ Often you need to restart Wildfly without restarting the other containers (oracl
 docker-compose rm -svf wildfly && docker-compose up -d wildfly
 ```
 
+Note: I'm currently constantly having to restart due to: [Wildfly Issue WFLY-16000](https://issues.redhat.com/browse/WFLY-16000)
