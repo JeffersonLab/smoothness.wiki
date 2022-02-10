@@ -82,7 +82,7 @@ It would be nice to simply volume mount just the standalone.xml file itself.  Do
 java.nio.file.FileSystemException: /opt/jboss/wildfly/standalone/configuration/standalone.xml: Device or resource busy
 ```
 
-The workaround is to mount the parent configurations directory.  Not great because it means you now must provide ALL the configuration files.
+The workaround is to mount the parent configurations directory.  Not great because it means you now must provide ALL the configuration files.  We have a `docker/wildfly` directory that has the static "template" of configuration to use.  However, instead of bind mounting that directory, we copy it (via Gradle task) to a `run` directory that is in .gitignore.  We do this because we want to separate static versioned files and files that are touched at runtime.  If you don't do this you'll have to constantly rollback changes to standalone.xml such as deployment entries, and if on a different OS than container then all line endings will have changed too. 
 
 See: [Wildfly Docker standalone.xml mount](https://github.com/jboss-dockerfiles/wildfly/issues/70)
 
