@@ -1,7 +1,8 @@
 ------
 Docker Notes
-- [Oracle Container]()
-- [Wildfly Container]()
+- [Oracle Container](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes#oracle-container)
+- [Keycloak Container](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes#keycloak-container)
+- [Wildfly Container](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes#wildfly-container)
 ------
 # Docker Notes
 
@@ -32,6 +33,29 @@ sqlplus / as sysdba
 **Note**: The "IF NOT EXISTS" clause doesn't work in Oracle, so if you need to re-run a script that has already been run at startup/setup try to ignore the already exists errors.
 
 **Note**: Oracle has several official images, but they require login to access from DockerHub, or are older versions with painful management on oracle private repo:  https://container-registry.oracle.com/
+
+## Keycloak Container
+We want to easily import/export a test realm of "dummy" data.   The export feature in the Keycloak admin GUI is basically worthless for this because it does a partial export, excluding all users, all passwords, and scrambles confidential client credentials.   However, you can run a separate instance of Keycloak on a different port that will do the export of all real data - they call this a "migration".  So once you've configured the test realm like you want, do the following to export:
+
+1. Get shell on container
+```
+docker exec -it keycloak bash
+```
+
+2. Run second instance of Keycloak just to do export (replace "test-realm" with your realm name if different)
+```
+/opt/jboss/keycloak/bin/standalone.sh \
+-Djboss.socket.binding.port-offset=100 -Dkeycloak.migration.action=export \
+-Dkeycloak.migration.provider=singleFile \
+-Dkeycloak.migration.realmName=test-realm \
+-Dkeycloak.migration.usersExportStrategy=REALM_FILE \
+-Dkeycloak.migration.file=/tmp/realm.json
+```
+
+3. From the host copy the file
+```
+docker cp keycloak:/tmp/realm.json .
+```
 
 ## Wildfly Container
 
