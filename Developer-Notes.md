@@ -35,7 +35,7 @@ sqlplus / as sysdba
 **Note**: Oracle has several official images, but they require login to access from DockerHub, or are older versions with painful management on oracle private repo:  https://container-registry.oracle.com/
 
 ## Keycloak Container
-We want to easily import/export a test realm of "dummy" data.  The docker container will handle the import for us if you provide realm json file with the KEYCLOAK_IMPORT environment variable.   However, the export feature in the Keycloak admin GUI is basically worthless because it does a partial export, excluding all users, all passwords, and scrambles confidential client credentials.   However, you can run a separate instance of Keycloak on a different port that will do the export of all real data - they call this a "migration".  So once you've configured the test realm like you want, do the following to export:
+We want to easily [import/export](https://www.keycloak.org/docs/latest/server_admin/index.html#assembly-exporting-importing_server_administration_guide) a test realm of "dummy" data.  The docker container will handle the import for us if you provide realm json file with the KEYCLOAK_IMPORT environment variable.   However, the export feature in the Keycloak admin GUI is basically worthless because it does a partial export, excluding all users, all passwords, and scrambles confidential client credentials.   However, you can run a separate instance of Keycloak on a different port that will do the export of all real data - they call this a "migration".  So once you've configured the test realm like you want, do the following to export:
 
 1. Get shell on container
 ```
@@ -53,7 +53,13 @@ docker exec -it keycloak bash
 -Dkeycloak.migration.file=/tmp/realm.json
 ```
 
-3. From the host copy the file
+3. Wait for export to run then kill keycloak after it's started up and past export step
+```
+...
+<ctrl-C>
+```
+
+4. From the host copy the file
 ```
 docker cp keycloak:/tmp/realm.json .
 ```
