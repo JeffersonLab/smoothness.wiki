@@ -66,7 +66,7 @@ docker cp keycloak:/tmp/realm.json .
 
 ## Wildfly Container
 
-We need to add both configuration and a deployment artifact to the Wildfly container.  We can either:
+We need to add both configuration and a deployment artifact to the Wildfly container.  We can:
   1. Build a new container based off of a published wildfly container with copies of our config and deployment artifact already included or 
   1. Mount configuration and deployment artifact at runtime (bind volume).   
   1. Run wildfly directly on localhost and only run dependent services in Docker
