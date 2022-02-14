@@ -67,8 +67,8 @@ docker cp keycloak:/tmp/realm.json .
 ## Wildfly Container
 
 We need to add both configuration and a deployment artifact to the Wildfly container.  We can:
-  1. Build a new container based off of a published wildfly container with copies of our config and deployment artifact already included or 
-  1. Mount configuration and deployment artifact at runtime (bind volume).   
+  1. Build a new container based off of a published wildfly container with copies of our config and deployment artifact already included
+  1. Mount configuration and deployment artifact at runtime (bind volume)
   1. Run wildfly directly on localhost and only run dependent services in Docker
 
 Building your own container means any changes require re-building the container, whereas mounting configuration directories / files is more dynamic.  For development, having to rebuild the entire container each time is a no-go so it seems volume bind mount is the way to go.   However, bind mounts often [don't work](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes/#bind-mounts-sometimes-do-not-work).  Running Wildfly directly on the host is not great because it means setting up build tools on the host instead of in a easily reproducible container.  On the plus side, getting it to run directly on a host does mean leveraging IDE developer comforts like hot-deploy.
