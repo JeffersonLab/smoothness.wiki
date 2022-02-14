@@ -103,7 +103,7 @@ docker-compose rm -svf wildfly && docker-compose up -d wildfly
 Note: I'm currently constantly having to restart due to: [Wildfly Issue WFLY-16000](https://issues.redhat.com/browse/WFLY-16000)
 
 ### Trace Logging
-I always forget how to set log level to Trace:
+I always forget how to set log level to Trace, so a reminder:
 
 ```
 /opt/jboss/wildfly/bin/jboss-cli.sh --connect
@@ -112,4 +112,7 @@ I always forget how to set log level to Trace:
 
 # Next, specific package rule (assumes rule doesn't already exist)
 /subsystem=logging/logger=org.wildfly.security.http.oidc:add(level=TRACE)
+
+# If rule exists, then:
+/subsystem=logging/logger=org.wildfly.security.http.oidc/:write-attribute(name=level,value=INFO)
 ```
