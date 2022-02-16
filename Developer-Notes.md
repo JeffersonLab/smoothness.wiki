@@ -108,11 +108,11 @@ I always forget how to set log level to Trace, so a reminder:
 ```
 /opt/jboss/wildfly/bin/jboss-cli.sh --connect
 # First allow console to allow TRACE
-/subsystem=logging/logger=org.keycloak/:write-attribute(name=level,value=TRACE)
+/subsystem=logging/console-handler=CONSOLE:write-attribute(name=level,value=TRACE)
 
 # Next, specific package rule (assumes rule doesn't already exist)
 /subsystem=logging/logger=org.wildfly.security.http.oidc:add(level=TRACE)
 
 # If rule exists, then:
-/subsystem=logging/logger=org.wildfly.security.http.oidc/:write-attribute(name=level,value=INFO)
+/subsystem=logging/logger=org.wildfly.security.http.oidc/:write-attribute(name=level,value=TRACE)
 ```
