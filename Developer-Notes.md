@@ -13,7 +13,7 @@ See: [Oracle XE Container Docs](https://hub.docker.com/r/gvenzl/oracle-xe)
 The Oracle XE Docker Container has a few important considerations:
 - It's over 1.5GB download
 - It may take a minute to run "db setup" the first time
-- To avoid the "db setup" time cost each time you run, it may not be practical to run the container fresh each time like most containers, and instead you may want to cache the built database files on a mount (this makes things more complicated though).
+- To avoid the "db setup" time cost each time you run, it may not be practical to run the container fresh each time like most containers, and instead you may want to cache the built database files on a mount (this makes things more complicated though).  If you can you should make your Oracle container ephemeral and re-build it each time like a Phoenix.  It's much more reproducible and less headaches.  Just a little longer boot.  Get a faster computer.  This `gvenzl` container is way smaller and faster than the old "official" Oracle container.
 
 1. Connect to container:
 ```
