@@ -38,6 +38,11 @@ sqlplus / as sysdba
 **Note**: Oracle has several official images, but they require login to access from DockerHub, or are older versions with painful management on oracle private repo:  https://container-registry.oracle.com/
 
 ## Keycloak Container
+It turns out that export/import feature of Keycloak is often changing and also not as useful as you'd expect because it is incredibly verbose, hard to use, and in some cases it does partial exports.  The best approach is to use the admin CLI as that's easiest to maintain and tweak.  Tweaking and understanding the huge export JSON is painful.
+
+### Using the import/export
+Again, don't do this, but here are my old notes:
+
 We want to easily [import/export](https://www.keycloak.org/docs/latest/server_admin/index.html#assembly-exporting-importing_server_administration_guide) a test realm of "dummy" data.  The docker container will handle the import for us if you provide realm json file with the KEYCLOAK_IMPORT environment variable.   However, the export feature in the Keycloak admin GUI is basically worthless because it does a partial export, excluding all users, all passwords, and scrambles confidential client credentials.   However, you can run a separate instance of Keycloak on a different port that will do the export of all real data - they call this a "migration".  So once you've configured the test realm like you want, do the following to export:
 
 1. Get shell on container
