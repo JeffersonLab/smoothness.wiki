@@ -29,7 +29,9 @@ sqlplus / as sysdba
 ```
 
 **NOTE**: The Docker container uses Oracle "container" XEPDB1 so likely you'll want to start with:
-`alter session set container = XEPDB1;`
+```
+alter session set container = XEPDB1;
+```
 
 **Note**: On Linux the "db setup" step results in the directory oradata at the volume mount point being created with root permission, then later the container will attempt to write to that directory as a different user (and fail).   This isn't an issue on Windows (unless you're launching from within WSL2).   The workaround for now is to create the ordata directory in advance with `sudo chmod 777 oradata` permissions.  The owner must also be "oracle:oinstall", which corresponds to uid/gid 54321:54321: `chown -R 54321:54321 oradata`.  The errors that you get if you don't do this are not intuitive.  This appears to be a hotly debated topic in Docker, with some complex workarounds like custom entrypoint scripts / base containers that accept UID arguments to run the container with same UID as host user.
 
