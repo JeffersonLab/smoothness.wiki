@@ -3,6 +3,7 @@ Docker Notes
 - [Oracle Container](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes#oracle-container)
 - [Keycloak Container](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes#keycloak-container)
 - [Wildfly Container](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes#wildfly-container)
+- [Puppet Show Container](https://github.com/JeffersonLab/smoothness/wiki/Developer-Notes#puppet-show-container)
 ------
 # Docker Notes
 
@@ -126,3 +127,14 @@ I always forget how to set log level to Trace, so a reminder:
 # If rule exists, then:
 /subsystem=logging/logger=org.wildfly.security.http.oidc/:write-attribute(name=level,value=TRACE)
 ```
+
+## Puppet Show Container
+When running an app locally via IntelliJ or another IDE be aware that by default Wildfly boots by binding to only localhost.  This is problematic if you are attempting to test Puppet Show HTML to image/PDF because `localhost` is non-unique and from inside the puppet-show container means the container itself, not the host.  You can tweak the Wildfly start command to include `-b 0.0.0.0` to bind to all interfaces, then set the Smoothness param to use the host IP or else a unique name for the host, else the special name `host.docker.internal`.  The config would look like:
+
+```
+PUPPET_SHOW_SERVER_URL=http://localhost:3000
+FRONTEND_SERVER_URL=https://localhost:8443
+BACKEND_SERVER_URL=https://host.docker.internal:8443
+```
+
+**Note**: The scenario discussed here assumes you're running the "other" containers with `docker compose -f deps.yml up`
