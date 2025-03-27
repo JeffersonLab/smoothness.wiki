@@ -5,3 +5,5 @@ The smoothness weblib is designed for Multi-Page Apps (MPA), but also provides s
 Generally each page in a smoothness app extends from a page template that provides the navigation and shared headers/footers.    These templates can be designed to support partial pages for all pages that use them.
 
 [Smoothness Demo Example tag](https://github.com/JeffersonLab/smoothness/blob/655726efd889e6cca530db5adbc2cfd66db9f58b/smoothness-demo/src/main/webapp/WEB-INF/tags/page.tag#L11-L27)
+
+The reason the format separates out CSS, JS, and HTML is such that these resources can be included in the parent page only once.  Styles are idempotent (applying them multiple times has same result as if applied once), but it's a waste to apply multiple times.  JavaScript is not idempotent and applying them multiple times can break pages. 
