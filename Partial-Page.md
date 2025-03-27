@@ -11,7 +11,7 @@ The reason the format separates out CSS, JS, and HTML is such that these resourc
 ## Namespaces
 When creating pages that are intended to support being loaded as a partial page it is important to prefix CSS rules, HTML element IDs and classes, and JavaScript objects (functions, variables) with a unique name (perhaps the page name).   Otherwise, collisions may occur in the parent page.
 
-## Considerations
+## Other Considerations
 There are some nuances to consider:
 - To conditionally display content depending on whether the page is full or partial the server side Servlet/JSP can use `param.partial='Y'` to customize the view delivered in the response.  For convenience the `hide-in-dialog` class can alternatively be assigned to an element to hide it via CSS (though smaller view size and quicker browser rendering is achieved if the URL parameter is used instead).
 - Often a script that posts data needs to take a different refresh action depending on if partial page or not.  Data table Create, Read, Update, Delete (CRUD) operations often require refreshing the view to show the change worked.  In most cases a full page refresh is used as it's the simplest way to achieve this.  In a partial page this isn't usually desired and instead just a refresh of the partial page is needed.  A [function](https://github.com/JeffersonLab/smoothness/blob/655726efd889e6cca530db5adbc2cfd66db9f58b/smoothness-weblib/src/main/resources/META-INF/resources/resources/js/smoothness.js#L1178-L1199) is provided to do this.
