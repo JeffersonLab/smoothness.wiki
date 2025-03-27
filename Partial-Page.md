@@ -10,3 +10,9 @@ The reason the format separates out CSS, JS, and HTML is such that these resourc
 
 ## Namespaces
 When creating pages that are intended to support being loaded as a partial page it is important to prefix CSS rules, HTML element IDs and classes, and JavaScript objects (functions, variables) with a unique name (perhaps the page name).   Otherwise, collisions may occur in the parent page.
+
+## Considerations
+From a simplistic view, a partial page generally is the same as the page would normally be, except the tab navigation and app header and footer is stripped off.   There are some nuances to consider:
+- To conditionally display content depending on whether the page is full or partial the server side JSP can use `param.partial='Y'` to customize the view delivered in the response.  For convenience the `hide-in-dialog` class can alternatively be assigned to an element to hide it via CSS.
+- Often a script that posts data needs to take a different action depending on if partial page or not.  Data table Create, Read, Update, Delete (CRUD) operations often require refreshing the view to show the change worked.  In most cases a full page refresh is used as it's the simplest way to achieve this.  In a partial page this isn't usually desired and instead just a refresh of the partial page is needed.  An API call is provided to do this.
+- The Ready function is often used to initialize a page, but this won't work for a partial page as the timing is different and it won't be called each time the partial page is opened/closed if done repeatedly.  To overcome this there is an event generated named `partial-page-init` that can be watched and responded to.  However, the Ready function for typical page load use must be avoided in a partial page, so should be located in an anonymous script tag (which are ignored in partial pages) or a src-script tag with class `full-page-only`.
