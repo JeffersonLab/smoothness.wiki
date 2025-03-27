@@ -7,3 +7,6 @@ Generally each page in a smoothness app extends from a page template that provid
 [Smoothness Demo Example tag](https://github.com/JeffersonLab/smoothness/blob/655726efd889e6cca530db5adbc2cfd66db9f58b/smoothness-demo/src/main/webapp/WEB-INF/tags/page.tag#L11-L27)
 
 The reason the format separates out CSS, JS, and HTML is such that these resources can be included in the parent page only once.  Styles are idempotent (applying them multiple times has same result as if applied once), but it's a waste to apply multiple times.  JavaScript is not idempotent and applying them multiple times can break pages. 
+
+## Namespaces
+When creating pages that are intended to support partial page loading it is important to prefix CSS rules, HTML element IDs and classes, and JavaScript objects (functions, variables) with a unique name (perhaps the page name).   Otherwise, collisions may occur in the parent page.
